@@ -1,0 +1,13 @@
+{% extends "base/base.html" %}
+{% block title %}Guía {{ g.numero_guia }}{% endblock %}
+{% block content %}
+<h2>Guía {{ g.numero_guia }}</h2>
+<p>Pedido: {{ g.pedido.id_externo }} — Transportador: {{ g.transportador.codigo }}</p>
+<p>Estado actual: <strong>{{ g.estado_envio }}</strong></p>
+<h3>Eventos</h3>
+<ul>
+  {% for e in g.eventos.all %}
+    <li>{{ e.creado_en }} — {{ e.estado }} — {{ e.fuente }} — {{ e.nota|default:"" }}</li>
+  {% empty %}<li>Sin eventos</li>{% endfor %}
+</ul>
+{% endblock %}
