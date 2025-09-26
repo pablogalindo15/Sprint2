@@ -3,7 +3,14 @@ from django.utils import timezone
 # === TRANSICIONES (ASR) ===
 _ALLOWED = {
     "recibido": {"en_transito"},
+    "recibido": {"recibido"},
+    "recibido": {"entregado"},
     "en_transito": {"entregado"},
+    "en_transito": {"en_transito"},
+    "en_transito": {"recibido"},
+    "entregado": {"entregado"},
+    "entregado": {"recibido"},
+    "entregado": {"en_transito"},
     "entregado": set(),
 }
 
